@@ -10,6 +10,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Collections.ObjectModel;
+using System.Linq;
 
 namespace KatalogProdoktow
 {
@@ -52,25 +53,19 @@ namespace KatalogProdoktow
         
             var elektronikaProdukty = produkty.Where(p => p.Kategoria == "Elektronika").ToList();
           
-            var pierwszyProdukt = produkty.FirstOrDefault(p => p.Kategoria == "Elektronika");
-          
-@@ -133,5 +142,20 @@ private void Zapisz(object sender, RoutedEventArgs e)
-            p.Ilosc = ilosc;
-            WynikTextBlock.Text = $"Zapisano zmiany dla produktu: {p.Nazwa}";
+             var pierwszyProdukt = produkty.FirstOrDefault(p => p.Kategoria == "Elektronika");
         }
+
         private void LinqTest(object sender, RoutedEventArgs e)
         {
-           
             List<Produkt> braki = produkty.Where(p => p.Ilosc == 0).ToList();
-       
             List<String> brakiNazwy = braki.Select(p => p.Nazwa).ToList();
 
-            string brakNaStanie = String.Join(", ", braki);
-
-
+            string brakNaStanie = String.Join(", ", brakiNazwy);
+            WynikTextblock.Text = brakNaStanie.Length > 0
+                ? $"Brak na stanie: {brakNaStanie}"
+                : "Wszystkie produkty są dostępne.";
         }
-        }
-
 
         private void Oblicz(object sender, RoutedEventArgs e)
         {
