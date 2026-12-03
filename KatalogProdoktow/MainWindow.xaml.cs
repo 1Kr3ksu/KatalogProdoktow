@@ -44,6 +44,31 @@ namespace KatalogProdoktow
                     tanieProdukty.Add(produkt);
                 }
             }
+               
+            var tanieProduktyLinq = produkty.Where(p => p.Cena < 100).ToList();
+       
+            var tanieProduktyLinqSorted = tanieProduktyLinq.OrderBy(p => p.Cena).ToList();
+         
+        
+            var elektronikaProdukty = produkty.Where(p => p.Kategoria == "Elektronika").ToList();
+          
+            var pierwszyProdukt = produkty.FirstOrDefault(p => p.Kategoria == "Elektronika");
+          
+@@ -133,5 +142,20 @@ private void Zapisz(object sender, RoutedEventArgs e)
+            p.Ilosc = ilosc;
+            WynikTextBlock.Text = $"Zapisano zmiany dla produktu: {p.Nazwa}";
+        }
+        private void LinqTest(object sender, RoutedEventArgs e)
+        {
+           
+            List<Produkt> braki = produkty.Where(p => p.Ilosc == 0).ToList();
+       
+            List<String> brakiNazwy = braki.Select(p => p.Nazwa).ToList();
+
+            string brakNaStanie = String.Join(", ", braki);
+
+
+        }
         }
 
 
