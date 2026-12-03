@@ -52,8 +52,9 @@
 		<CheckBox x:Name="PromocjaCheckBox" Grid.Row="4" Grid.Column="1" Margin="0,5,0,10" VerticalAlignment="Center" />
 
 		<StackPanel Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal">
-			<Button x:Name="ObliczButton" Content="Oblicz wartość" Click="Oblicz" Width="200"/>
-			<Button x:Name="ZapiszButton" Content="Zapisz" Click="Zapisz" Margin="10,0,0,0" Width="200"/>
+		<Button x:Name="ObliczButton" Content="Oblicz wartość" Click="Oblicz" Width="100"/>
+            <Button x:Name="ZapiszButton" Content="Zapisz" Click="Zapisz" Margin="10,0,0,0" Width="100"/>
+            <Button x:Name="TestLinqButton" Content="Test LINQ" Click="LinqTest" Margin="10,0,0,0" Width="100"/>
 		</StackPanel>
 
 		<TextBlock x:Name="WynikTextblock" Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" FontSize="16" Margin="0,12,0,12"/>
