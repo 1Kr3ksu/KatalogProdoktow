@@ -36,6 +36,14 @@ namespace KatalogProdoktow
             produkty.Add(new Produkt { Nazwa = "Atlas świata", Cena = 89, Ilosc = 0, Kategoria = "Książki" });
             produkty.Add(new Produkt { Nazwa = "Krzesło biurowe", Cena = 650, Ilosc = 4, Kategoria = "Meble" });
             DataContext = this;
+            List<Produkt> tanieProdukty = new List<Produkt>();
+            foreach (var produkt in produkty)
+            {
+                if (produkt.Cena < 100)
+                {
+                    tanieProdukty.Add(produkt);
+                }
+            }
         }
 
 
