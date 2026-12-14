@@ -11,6 +11,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.ComponentModel;
 
 namespace KatalogProdoktow
 {
@@ -22,6 +23,7 @@ namespace KatalogProdoktow
         //jeżeli potrzebujemy skorzystać z czegoś przez data binding to musi być publiczne i
         //musi być własnością (property) , a nie polem (field) - musi mieć get i set
         public ObservableCollection<Produkt> produkty { get; set; } = new ObservableCollection<Produkt>();
+        private ICollectionView widok;
         public MainWindow()
         {
             InitializeComponent();
@@ -54,8 +56,14 @@ namespace KatalogProdoktow
             var elektronikaProdukty = produkty.Where(p => p.Kategoria == "Elektronika").ToList();
           
              var pierwszyProdukt = produkty.FirstOrDefault(p => p.Kategoria == "Elektronika");
+            widok = CollectionViewSource.GetDefaultView(produkty);
+            widok.Filter = PasujeDoFiltra;
         }
 
+        private bool PasujeDoFiltra(object o)
+        {
+            return true;
+        }
         private void LinqTest(object sender, RoutedEventArgs e)
         {
             List<Produkt> braki = produkty.Where(p => p.Ilosc == 0).ToList();
