@@ -62,6 +62,8 @@ namespace KatalogProdoktow
             ListaProduktow.ItemsSource = widok;
             FiltrKategoriiComboBox.ItemsSource = new string[] { "Wszystkie", "Elektronika", "Odzież", "Książki", "Meble" };
             FiltrKategoriiComboBox.SelectedIndex = 0;
+            SortowanieComboBox.ItemsSource = new string[] { "Brak", "Alfabetycznie", "Cena rosnąco", "Cena Malejąco" };
+            SortowanieComboBox.SelectedIndex = 0;
         }
 
         private bool PasujeDoFiltra(object o)
@@ -187,6 +189,29 @@ namespace KatalogProdoktow
             p.Ilosc = ilosc;
             WynikTextblock.Text = $"Zapisano zmiany dla produktu: {p.Nazwa}";
 
+        }
+
+        private void SortowanieComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (widok == null) return;
+
+            widok.SortDescriptions.Clear();
+
+            switch (SortowanieComboBox.SelectedItem as string)
+            {
+                case "Alfabetycznie":
+                    widok.SortDescriptions.Add(new SortDescription("Nazwa", ListSortDirection.Ascending));
+                    break;
+                case "Cena rosnąco":
+                    widok.SortDescriptions.Add(new SortDescription("Cena", ListSortDirection.Ascending));
+                    break;
+                case "Cena malejąco":
+                    widok.SortDescriptions.Add(new SortDescription("Cena", ListSortDirection.Descending));
+                    break;
+                default:
+                    // Brak sortowania
+                    break;
+            }
         }
     }
 }
