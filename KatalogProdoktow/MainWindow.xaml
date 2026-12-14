@@ -62,9 +62,13 @@
         <DockPanel  Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2">
             <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0, 6, 0, 0">
                 <TextBlock Text="Szukaj:" VerticalAlignment="Center" Margin="0, 0, 0, 6"/>
-                <TextBox x:Name="SzukajTextBox" Width="120" VerticalAlignment="Center" />
+                <TextBox x:Name="SzukajTextBox" Width="120" VerticalAlignment="Center" 
+                         TextChanged="SzukajTextBox_TextChanged"/>
                 <ComboBox x:Name="FiltrKategoriiComboBox" Width="120"
-                          VerticalAlignment="Center" Margin="10, 0 ,0 ,0"/>
+                          VerticalAlignment="Center" Margin="10, 0 ,0 ,0"
+                          SelectionChanged="FiltrKategoriiComboBox_SelectionChanged"/>
+                <ComboBox x:Name="SortowanieComboBox" Width="120" 
+                          VerticalAlignment="Center" Margin="10,0,0,0"/>
 
             </StackPanel>
              <ListBox x:Name="ListaProduktow" ItemsSource="{Binding produkty}" 

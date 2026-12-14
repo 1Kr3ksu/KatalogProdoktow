@@ -56,13 +56,32 @@ namespace KatalogProdoktow
             var elektronikaProdukty = produkty.Where(p => p.Kategoria == "Elektronika").ToList();
           
              var pierwszyProdukt = produkty.FirstOrDefault(p => p.Kategoria == "Elektronika");
+            DataContext = this;
             widok = CollectionViewSource.GetDefaultView(produkty);
             widok.Filter = PasujeDoFiltra;
+            ListaProduktow.ItemsSource = widok;
+            FiltrKategoriiComboBox.ItemsSource = new string[] { "Wszystkie", "Elektronika", "Odzież", "Książki", "Meble" };
+            FiltrKategoriiComboBox.SelectedIndex = 0;
         }
 
         private bool PasujeDoFiltra(object o)
         {
-            return true;
+            if (o is not Produkt p) return false;
+
+            string szukanaNazwa = SzukajTextBox.Text.Trim().ToLower();
+           
+            bool nazwaPasuje= string.IsNullOrEmpty(szukanaNazwa) || p.Nazwa.ToLower().Contains(szukanaNazwa);
+            bool kategoriaPasuje = FiltrKategoriiComboBox.SelectedItem as string == "Wszystkie" || p.Kategoria == FiltrKategoriiComboBox.SelectedItem as string;
+            return nazwaPasuje && kategoriaPasuje;
+        }
+        private void SzukajTextBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            widok?.Refresh(); //odświeżamy widok, żeby zastosować filtr
+        }
+
+        private void FiltrKategoriiComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            widok?.Refresh();
         }
         private void LinqTest(object sender, RoutedEventArgs e)
         {
